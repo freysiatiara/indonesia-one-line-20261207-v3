@@ -1,0 +1,31 @@
+Indonesia in One Line — v3 candidates (all <=280 chars, Best-Version arc kept)
+
+Best Version So Far (v1, R1 #723/2396, score 557962):
+The sand in Raja Ampat is so white it hurts your eyes, the reef below it holds more fish than anywhere on Earth, and the boatman will invite you home for dinner — book the flight, the rest sorts itself out.
+
+V2 (effective entry, no revealed score, R2 blind):
+You snorkel off Bunaken and a green turtle glides past your mask close enough to touch; the flight home can wait — this can't.
+
+C1: The sand in Raja Ampat is so white it glows at noon, the reef below it holds more fish than anywhere on Earth, and the boatman will invite you home for dinner — book the flight, the rest sorts itself out.
+C2: The sand in Raja Ampat is so white it hurts your eyes, the reef below holds more fish than anywhere on Earth, and the boatman invites you home for dinner — book the flight.
+C3: At dawn on Mount Bromo the sea of clouds catches fire, the crater rumbles under your boots, and a farmer presses sweet tea into your hands — book the flight, the rest sorts itself out.
+C4: In Ubud, babi guling crackles off the spit at dawn, the rice terraces glow green below the temple, and the cook waves you in for seconds — book the flight, the rest sorts itself out.
+C5: On Komodo a dragon the size of a door crosses the pink-sand beach in front of you, and the ranger just grins — book the flight, the rest sorts itself out.
+C6: You snorkel off Bunaken and a green turtle glides past your mask close enough to touch, the reef dropping away blue beneath you — the flight home can wait, this can't.
+C7: At Borobudur the sun rises through mist over a thousand-year-old temple, bells ringing from the village below, and you forget every flight home — book the ticket, the rest sorts itself out.
+C8: In Jakarta at midnight, satay smoke curls over the street, a stranger pulls up a plastic stool for you, and the city feeds you like family — book the flight, the rest sorts itself out.
+C9: At Uluwatu the sun drops into the sea as the kecak chant rises from the cliff temple, and fifty voices make your skin prickle — book the flight, the rest sorts itself out.
+C10: Seventeen thousand islands, one sunrise over Bromo, one turtle off Bunaken, one plate of rendang in Padang — Indonesia fits in a single flight, so book it.
+C11: I stood ankle-deep in Raja Ampat, sand so white it hurt to look at, a reef of more fish than anywhere on Earth below me — book the flight, the rest sorts itself out.
+C12: In Toraja the mountains hold villages older than your country, the coffee is roasted over wood fire, and elders invite you to a feast — book the flight, the rest sorts itself out.
+C13: On Banda the air smells of nutmeg before you see the shore, the volcano rises straight out of the sea, and the fisherman's wife is already cooking your lunch — book the flight.
+C14: Lake Toba is a volcano's crater so big it holds an island, the Batak singers' voices carry across the water at dusk, and the homestay door is always open — book the flight.
+C15: At Ijen you hike through the dark to blue fire burning in the crater, sulfur miners wave you past, and dawn breaks over an acid-green lake — book the flight, the rest sorts itself out.
+
+PANEL (3 models, sequential; gateways degraded tonight — see receipt):
+- OpenRouter nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free — full 15-line verdict; TOP3 C5, C6, C9; WINNER C5.
+- CrowLLM nemotron-3.5-super-vl:free (long prompt) — rambling, cut off; named WINNER C13, then wavered to C3; incomplete.
+- CrowLLM nemotron-3.5-super-vl:free (short prompt) — WINNER V1 ("none clearly beats V1").
+- Failed legs (recorded, not hidden): OpenRouter Ernie free 404 (model withdrawn), Gemma 429 upstream, Nemotron-3.5-super-vl/Liquid reasoning-burn (0 visible tokens), Ultra hung 7.5 min (killed); hcnsec step-5 + glm-5.3-flash timeout x4 (gateway unresponsive); CrowLLM Ernie + Qwen 503.
+- Builder pairwise tiebreak: C5 beats V1 on criteria 2 (ONE concrete image vs three stacked) + 4 (154 vs 206 chars); beats V2 on criterion 3 (explicit book-the-flight CTA); beats C13/C3 on criterion 2 (single image). Blind R2/R3 = adu nasib: submit pairwise-best candidate.
+WINNER: C5 (154 chars).
