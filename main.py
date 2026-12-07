@@ -20,14 +20,26 @@ ENTRY = (
     "the rest sorts itself out."
 )
 
+MAX_ENTRY_CHARS = 280
+
+
+def validate(entry):
+    """Refuse an entry the sealed scorer would reject (gate: 1-280 chars)."""
+    if not 1 <= len(entry) <= MAX_ENTRY_CHARS:
+        raise SystemExit(
+            "entry is %d chars, outside the 1-%d gate" % (len(entry), MAX_ENTRY_CHARS)
+        )
+
 
 def main():
+    validate(ENTRY)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
     os.chmod(out_path, 0o644)
+    print("%s (%d chars)" % (ENTRY, len(ENTRY)))
 
 
 if __name__ == "__main__":
